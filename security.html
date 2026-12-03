@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Information security policy · AI Commerce HQ Command Center</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="wrap bar"><a class="logo" href="./"><span class="mark">A</span>AI Commerce HQ</a>
+<nav><a href="./">Company</a><a href="privacy.html">Privacy policy</a><a href="security.html">Security policy</a></nav></div></header>
+<main class="wrap">
+<h1>Information security policy</h1>
+<p class="meta">AI Commerce HQ Command Center · Ecom Transfer, LLC · Version 1.0, adopted December 2, 2026 · Reviewed every 6 months and after any significant system change · Contact: <a href="mailto:bbttmedia@gmail.com">bbttmedia@gmail.com</a></p>
+
+<h2>1. Scope</h2>
+<p>This policy covers the AI Commerce HQ Command Center: our internal analytics application, its database, the computers it runs on, and the TikTok Shop data it processes for creator accounts owned by AI Commerce HQ. Only AI Commerce HQ personnel use the application.</p>
+
+<h2>2. Roles</h2>
+<ul>
+<li><strong>Security owner:</strong> the managing member of Ecom Transfer, LLC. Accountable for this policy, access approvals and incident response.</li>
+<li><strong>Users:</strong> named staff with individual accounts. They must follow this policy and report suspected incidents immediately.</li>
+</ul>
+
+<h2>3. Data classification</h2>
+<ul>
+<li><strong>Secret:</strong> TikTok app secrets, OAuth access and refresh tokens, database passwords. Kept only in a restricted secrets folder on the server computer, outside source control and outside cloud-synced folders. Never placed in chat, email, logs or screenshots. Rotated on any suspected exposure.</li>
+<li><strong>Confidential:</strong> affiliate orders, commissions, sales amounts, showcase data, production costs. Stored in the application database on an encrypted disk and accessible only through the login-protected application.</li>
+<li><strong>Internal:</strong> aggregated metrics and documentation. Shared internally only.</li>
+<li><strong>Not collected:</strong> buyer personal data (names, addresses, phone numbers, emails). Not requested, and discarded if ever received.</li>
+</ul>
+
+<h2>4. Access control (least privilege)</h2>
+<ul>
+<li>Individual accounts only; no shared logins. Roles: owner (administrator) and viewer (read-only).</li>
+<li>TikTok permissions are limited to the read-only scopes each feature needs. Any write permission requires the security owner's written approval.</li>
+<li>The application connects to its database with a dedicated application account. Analytics that inform business decisions use a separate read-only database role.</li>
+<li>Two-step verification is required on the TikTok Shop Partner Center, GitHub and email accounts linked to the system.</li>
+<li>Access is reviewed quarterly and removed the same day someone leaves.</li>
+</ul>
+
+<h2>5. Encryption</h2>
+<ul>
+<li>In transit: all communication with TikTok's APIs uses TLS.</li>
+<li>At rest: the server computer's disk is protected with full-disk encryption (BitLocker). Backup media must also be encrypted.</li>
+</ul>
+
+<h2>6. Network protection</h2>
+<ul>
+<li>The application's database and web interface listen only on the local computer. No router ports are opened to the internet.</li>
+<li>If remote access is ever enabled, it must go only through an authenticated, encrypted (HTTPS) connection to the login page.</li>
+<li>The host firewall and anti-malware protection (Microsoft Defender) stay on, with automatic updates.</li>
+</ul>
+
+<h2>7. Secure development and vulnerability management</h2>
+<ul>
+<li>Source code is kept in a private repository. Automated checks block secrets, tokens and data files from being committed or pushed.</li>
+<li>Dependencies are pinned to exact versions and scanned for known vulnerabilities (pip-audit, npm audit) before each release and at least monthly. Critical findings are fixed within 7 days, high within 30.</li>
+<li>Operating system security updates are applied automatically.</li>
+</ul>
+
+<h2>8. Logging</h2>
+<p>Security-relevant events (logins, account connections and disconnections, deletions) are to be recorded in an audit log and kept for 1 year. Logs must never contain secrets or tokens.</p>
+
+<h2>9. Backup and recovery</h2>
+<p>Database backups are made with checksums and stored on encrypted media; restores are tested before a backup process is relied on. Secrets are excluded from backups and re-issued after any recovery.</p>
+
+<h2>10. Incident response</h2>
+<ol>
+<li><strong>Detect and report</strong> to the security owner immediately.</li>
+<li><strong>Contain:</strong> rotate the TikTok app secret in Partner Center, revoke and re-issue creator tokens, disable affected user accounts, isolate the computer.</li>
+<li><strong>Assess:</strong> what data, which accounts, and the time window involved.</li>
+<li><strong>Notify</strong> TikTok Shop (through Partner Center or the partner contact) and affected sellers or creators without undue delay, and within 72 hours of confirming an incident involving TikTok Shop data.</li>
+<li><strong>Recover</strong> from clean backups.</li>
+<li><strong>Review</strong> the root cause and update this policy.</li>
+</ol>
+<p>Severity: High = exposure of a secret or token, or data exfiltration. Medium = unauthorized access attempt or malware. Low = policy deviation without exposure.</p>
+
+<h2>11. Retention and deletion</h2>
+<ul>
+<li>Order and commission records: kept while the account is connected and needed for business records.</li>
+<li>Raw API responses: deleted after 90 days.</li>
+<li>On disconnection, or at the end of our use of TikTok's API: tokens are revoked and that account's TikTok data is deleted within 30 days (immediately on request).</li>
+</ul>
+</main>
+<footer><div class="wrap">© 2026 Ecom Transfer, LLC · AI Commerce HQ · <a href="./">Company</a> · <a href="security.html">Security policy</a></div></footer>
+</body></html>
